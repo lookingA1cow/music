@@ -34,8 +34,7 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
 
     ma_sound_start(&sound); // starts the song
 
-    bool state = true;
-    while (state) {
+    while (true) {
 
       {
         std::lock_guard<std::mutex> lock(globalVars::qMutex);
@@ -44,9 +43,10 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
 
           if (globalVars::q.front() == command::next) {
             globalVars::q.pop();
-            state = false;
             ma_sound_uninit(&sound);
             globalVars::dirIncrement++;
+
+            std::cout << "next";
 
             if (globalVars::dirIncrement ==
                 globalVars::sizeOfVector) {    // exits sound engine
@@ -58,11 +58,21 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
 
             break;
           }
-          // if (q.front() == command::prev) {
-          //   // q.pop();
-          //   for (const auto &data : chunkOFTen)
-          //     std::cout << data << " ";
-          // }
+          if (globalVars::q.front() == command::prev) {
+            globalVars::q.pop();
+            ma_sound_uninit(&sound);
+
+            std::cout << "prev";
+
+            globalVars::dirIncrement--;
+            if (globalVars::dirIncrement == -1) {
+              globalVars::shouldInput = false;
+              return 0;
+            }
+            data = globalVars::path[globalVars::dirIncrement];
+
+            break;
+          }
         }
       }
 

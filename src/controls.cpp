@@ -1,5 +1,4 @@
 #include "controls.h"
-// #include "queue.h"
 #include "sharedToAll.h"
 
 #include <chrono>
@@ -33,6 +32,7 @@ void Choice() {
     }
     std::cout << "Enter cause :: ";
     std::cin >> c;
+    std::cin.clear();
 
     switch (c) {
 
