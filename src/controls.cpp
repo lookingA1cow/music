@@ -13,7 +13,7 @@ std::istream &operator>>(std::istream &in, command &c) {
     c = command::next;
   else if (word == "prev")
     c = command::prev;
-  else if (word == "toggleState")
+  else if (word == "toggle")
     c = command::toggleState;
   else if (word == "exit")
     c = command::exit;
@@ -44,10 +44,10 @@ void Choice() {
       std::lock_guard<std::mutex> lock(globalVars::qMutex);
       globalVars::q.push(c);
     } break;
-      // case command::toggleState: {
-      //   std::lock_guard<std::mutex> lock(globalVars::qMutex);
-      //   globalVars::q.push(c);
-      // } break;
+    case command::toggleState: {
+      std::lock_guard<std::mutex> lock(globalVars::qMutex);
+      globalVars::q.push(c);
+    } break;
     case command::exit: {
       std::lock_guard<std::mutex> lock(globalVars::qMutex);
       globalVars::q.push(c);

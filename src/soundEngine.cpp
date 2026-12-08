@@ -34,8 +34,6 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
 
     ma_sound_start(&sound); // starts the song
 
-    bool Songtoggled;
-
     while (true) {
 
       {
@@ -70,6 +68,15 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
             data = globalVars::path[globalVars::dirIncrement];
 
             break;
+          }
+          if (globalVars::q.front() == command::toggleState) {
+            globalVars::q.pop();
+            if (ma_sound_is_playing(&sound)) {
+              ma_sound_stop(&sound);
+            } else {
+              ma_sound_start(&sound);
+            }
+            continue;
           }
           if (globalVars::q.front() == command::exit) {
             globalVars::q.pop();
