@@ -32,6 +32,7 @@ void Choice() {
     }
     std::cout << "Enter cause :: ";
     std::cin >> c;
+    std::cin.clear();
 
     switch (c) {
 
