@@ -44,12 +44,14 @@ void Choice() {
       std::lock_guard<std::mutex> lock(globalVars::qMutex);
       globalVars::q.push(c);
     } break;
-    // case command::toggleState:
-    //   q.push(c);
-    //   break;
-    // case command::exit:
-    //   q.push(c);
-    //   return;
+      // case command::toggleState: {
+      //   std::lock_guard<std::mutex> lock(globalVars::qMutex);
+      //   globalVars::q.push(c);
+      // } break;
+    case command::exit: {
+      std::lock_guard<std::mutex> lock(globalVars::qMutex);
+      globalVars::q.push(c);
+    } break;
     default:
 
       std::cout << "INVALID";

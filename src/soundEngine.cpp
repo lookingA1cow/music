@@ -34,6 +34,8 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
 
     ma_sound_start(&sound); // starts the song
 
+    bool Songtoggled;
+
     while (true) {
 
       {
@@ -45,8 +47,6 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
             globalVars::q.pop();
             ma_sound_uninit(&sound);
             globalVars::dirIncrement++;
-
-            std::cout << "next";
 
             if (globalVars::dirIncrement ==
                 globalVars::sizeOfVector) {    // exits sound engine
@@ -62,8 +62,6 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
             globalVars::q.pop();
             ma_sound_uninit(&sound);
 
-            std::cout << "prev";
-
             globalVars::dirIncrement--;
             if (globalVars::dirIncrement == -1) {
               globalVars::shouldInput = false;
@@ -72,6 +70,11 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
             data = globalVars::path[globalVars::dirIncrement];
 
             break;
+          }
+          if (globalVars::q.front() == command::exit) {
+            globalVars::q.pop();
+            ma_sound_uninit(&sound);
+            return 0;
           }
         }
       }
