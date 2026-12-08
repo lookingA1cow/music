@@ -1,9 +1,8 @@
 #pragma once
 
-#include "queue.h"
+#include "controls.h"
 
 #include <filesystem>
-#include <iostream>
 #include <mutex>
 #include <queue>
 
