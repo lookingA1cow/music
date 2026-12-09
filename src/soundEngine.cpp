@@ -112,6 +112,13 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
           }
           std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
+        if (ma_sound_at_end(&sound)) {
+          ma_sound_uninit(&sound);
+          globalVars::dirIncrement++;
+          auto Cidx = idx[globalVars::dirIncrement];
+          data = globalVars::path[Cidx];
+          break;
+        }
       }
 
       std::this_thread::sleep_for(std::chrono::milliseconds(100));
