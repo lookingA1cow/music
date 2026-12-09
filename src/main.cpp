@@ -20,8 +20,7 @@ std::vector<int> idx;
 int main() {
 
   std::string Dir;
-  std::cout << "Enter path to music directory Or use pass to use the default "
-               "by the big dawg :";
+  std::cout << "Enter path to music directory :";
   std::cin >> Dir;
   if (Dir == "pass") {
     Dir = "/home/joy/projects/music/songs/";
