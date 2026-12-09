@@ -32,7 +32,13 @@ void Choice() {
     if (!globalVars::shouldInput) { // defined in sound engine
       return;
     }
-    std::cout << "Enter cause :: ";
+    std::cout << R"(
+    next - move forward by 1
+    prev - move backward by 1
+    toggle - toggle pause|play
+    shuffle - shuffle
+    exit - exit
+    :: )";
     std::cin >> c;
     std::cin.clear();
 

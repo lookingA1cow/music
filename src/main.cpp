@@ -19,13 +19,21 @@ std::vector<int> idx;
 
 int main() {
 
-  std::string Dir = "/home/joy/projects/wait/some/songs/";
+  std::string Dir;
+  std::cout << "Enter path to music directory Or use pass to use the default "
+               "by the big dawg :";
+  std::cin >> Dir;
+  if (Dir == "pass") {
+    Dir = "/home/joy/projects/music/songs/";
+    std::cout << "Using : " << Dir;
+    std::cout << std::endl;
+  }
 
   std::filesystem::path music{Dir};
-  std::filesystem::path file = music.parent_path().filename();
+  // std::filesystem::path file = music.parent_path().filename();
 
   for (const auto &data :
-       std::filesystem::directory_iterator(file)) { // contains all file paths
+       std::filesystem::directory_iterator(music)) { // contains all file paths
     globalVars::path.push_back(data);
   }
   std::sort(globalVars::path.begin(), globalVars::path.end());
@@ -46,9 +54,10 @@ int main() {
 
   std::thread t1(Choice);
 
-  TheEngine(&engine, file);
+  // TheEngine(&engine, file);
+  TheEngine(&engine, music);
 
-  std::cout << "\nexiting engine";
+  std::cout << "\nExited succesfully\n";
 
   ma_engine_uninit(&engine);
 
