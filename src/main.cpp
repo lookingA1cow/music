@@ -2,6 +2,7 @@
 #include "sharedToAll.h"
 #include "soundEngine.h"
 
+#include <algorithm>
 #include <filesystem>
 #include <iostream>
 #include <mutex>
@@ -14,6 +15,7 @@ std::vector<std::filesystem::directory_entry> globalVars::path;
 int globalVars::sizeOfVector;
 int globalVars::dirIncrement;
 bool globalVars::shouldInput = true;
+std::vector<int> idx;
 
 int main() {
 
@@ -26,7 +28,12 @@ int main() {
        std::filesystem::directory_iterator(file)) { // contains all file paths
     globalVars::path.push_back(data);
   }
+  std::sort(globalVars::path.begin(), globalVars::path.end());
   globalVars::sizeOfVector = globalVars::path.size();
+
+  // std::cout << globalVars::sizeOfVector;
+  for (int i = 0; i < globalVars::sizeOfVector; ++i)
+    idx.push_back(i);
 
   globalVars::dirIncrement = 0;
 

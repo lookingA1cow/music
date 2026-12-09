@@ -15,3 +15,4 @@ extern bool shouldInput;
 extern int dirIncrement;
 } // namespace globalVars
 //
+extern std::vector<int> idx;

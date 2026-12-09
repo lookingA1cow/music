@@ -3,10 +3,14 @@
 #include "miniaudio.h"
 #include "sharedToAll.h"
 
+#include <cstdlib>
 #include <filesystem>
-#include <iostream>
+#include <random>
 #include <thread>
+#include <utility>
 #include <vector>
+
+#include <iostream>
 
 int TheEngine(ma_engine *engine, std::filesystem::path &files) {
 
@@ -47,12 +51,16 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
             globalVars::dirIncrement++;
 
             if (globalVars::dirIncrement ==
-                globalVars::sizeOfVector) {    // exits sound engine
+                globalVars::sizeOfVector) { // exits sound engine
+              std::cout << "\n no more songs left\n";
               globalVars::shouldInput = false; // HERE LOOK HERE
               return 0;
             }
+            auto Cidx = idx[globalVars::dirIncrement];
+            data = globalVars::path[Cidx];
 
-            data = globalVars::path[globalVars::dirIncrement];
+            // data = globalVars::path[globalVars::dirIncrement]; let it here
+            // please
 
             break;
           }
@@ -62,10 +70,13 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
 
             globalVars::dirIncrement--;
             if (globalVars::dirIncrement == -1) {
+              std::cout << "\n no more songs left\n";
               globalVars::shouldInput = false;
               return 0;
             }
-            data = globalVars::path[globalVars::dirIncrement];
+            auto Cidx = idx[globalVars::dirIncrement];
+            data = globalVars::path[Cidx];
+            // data = globalVars::path[globalVars::dirIncrement]; same
 
             break;
           }
@@ -78,11 +89,28 @@ int TheEngine(ma_engine *engine, std::filesystem::path &files) {
             }
             continue;
           }
+          if (globalVars::q.front() == command::shuffle) {
+            globalVars::q.pop();
+
+            std::random_device rd;
+            std::mt19937 gen(rd());
+
+            for (std::size_t i = 0; i < globalVars::sizeOfVector - 1; ++i) {
+              std::uniform_int_distribution<std::size_t> dist(
+                  i, globalVars::sizeOfVector - 1);
+              size_t j = dist(gen);
+              if (j == i)
+                continue;
+              std::swap(idx[i], idx[j]);
+            }
+            continue;
+          }
           if (globalVars::q.front() == command::exit) {
             globalVars::q.pop();
             ma_sound_uninit(&sound);
             return 0;
           }
+          std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
       }
 
